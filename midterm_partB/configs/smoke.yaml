@@ -1,0 +1,5 @@
+# Wiring test: 2 epochs of NT-Xent on 2% of the data. Not a real result.
+run_name: smoke
+train_fraction: 0.02
+max_epochs: 2
+knn_every_n_epochs: 1

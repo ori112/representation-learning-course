@@ -1,0 +1,7 @@
+# Wiring test: fine-tune the smoke encoder with the stop rule on.
+run_name: smoke_finetune
+mode: finetune
+encoder_path: outputs/encoders/smoke.pt
+train_fraction: 0.02
+max_epochs: 3
+early_stopping_patience: 1

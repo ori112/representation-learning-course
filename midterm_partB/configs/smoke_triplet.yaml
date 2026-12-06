@@ -1,0 +1,8 @@
+# Wiring test of the margin triplet loss with semi-hard negatives.
+run_name: smoke_triplet
+loss: triplet
+margin: 0.3
+semi_hard: true
+train_fraction: 0.02
+max_epochs: 2
+knn_every_n_epochs: 1

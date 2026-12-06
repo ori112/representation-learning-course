@@ -1,0 +1,6 @@
+# Wiring test: k-NN and linear probe of the smoke encoder, both layers are chosen with feature_layer.
+run_name: smoke_eval
+mode: evaluate
+encoder_path: outputs/encoders/smoke.pt
+train_fraction: 0.02
+probe_epochs: 3

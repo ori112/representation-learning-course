@@ -1,0 +1,3 @@
+# Must be rejected: SimCLR runs may not use the stop rule.
+run_name: smoke_bad_stoprule
+early_stopping_patience: 3
