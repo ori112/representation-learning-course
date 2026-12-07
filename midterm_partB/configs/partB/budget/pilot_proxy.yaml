@@ -1,0 +1,6 @@
+run_name: pilot_proxy
+train_fraction: 0.25
+feature_layer: conv
+max_epochs: 60
+knn_every_n_epochs: 5
+save_encoder: false

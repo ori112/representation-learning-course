@@ -1,0 +1,11 @@
+run_name: loss_eval_triplet_bottleneck_s42
+mode: evaluate
+seed: 42
+dataset: tiny_imagenet
+feature_layer: bottleneck
+probe_seeds:
+- 42
+- 43
+- 44
+eval_split: val
+encoder_path: outputs/encoders/loss_triplet_m0.2_all.pt

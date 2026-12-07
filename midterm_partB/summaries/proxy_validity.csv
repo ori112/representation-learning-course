@@ -1,0 +1,4 @@
+proxy_rank,recipe,proxy_val_knn,full_val_knn
+1,crop+grayscale,9.95,13.91
+2,crop+grayscale+cutout,9.86,14.32
+3,crop+cutout,9.74,14.71

@@ -1,0 +1,11 @@
+run_name: final_eval_default_bottleneck_s44
+mode: evaluate
+seed: 44
+dataset: tiny_imagenet
+feature_layer: bottleneck
+probe_seeds:
+- 42
+- 43
+- 44
+eval_split: val
+encoder_path: outputs/encoders/final_default_s44.pt

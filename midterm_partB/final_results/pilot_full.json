@@ -1,0 +1,192 @@
+{
+  "config": {
+    "run_name": "pilot_full",
+    "mode": "pretrain_simclr",
+    "seed": 42,
+    "data_dir": "dataset/",
+    "output_dir": "outputs",
+    "results_dir": "results",
+    "dataset": "tiny_imagenet",
+    "batch_size": 256,
+    "train_fraction": 1.0,
+    "num_workers": 0,
+    "max_epochs": 100,
+    "early_stopping_patience": null,
+    "early_stopping_min_delta": 0.0,
+    "save_encoder": false,
+    "precision": "auto",
+    "resume": true,
+    "fast_dev_run": false,
+    "latent_dim": 64,
+    "projector_dim": 128,
+    "learning_rate": 0.001,
+    "loss": "nt_xent",
+    "temperature": 0.07,
+    "margin": 0.2,
+    "semi_hard": false,
+    "augmentations": [
+      "crop",
+      "flip",
+      "color_jitter",
+      "grayscale",
+      "blur"
+    ],
+    "encoder_learning_rate": 0.0001,
+    "weight_decay": 0.0,
+    "encoder_path": null,
+    "eval_split": "val",
+    "feature_layer": "conv",
+    "probe_seeds": [
+      42
+    ],
+    "probe_epochs": 50,
+    "knn_every_n_epochs": 5
+  },
+  "metrics": {
+    "train_loss": 2.0890140533447266,
+    "train_loss_step": 2.037341594696045,
+    "val_loss": 2.4164412021636963,
+    "val_alignment": 0.8893628716468811,
+    "val_uniformity": -3.7092106342315674,
+    "val_dim_std_mean": 0.08725838363170624,
+    "val_dim_std_min": 0.07393617928028107,
+    "val_dim_std_reference": 0.0883883461356163,
+    "val_effective_rank_z": 80.2814712524414,
+    "val_effective_rank_h": 50.01011657714844,
+    "train_loss_epoch": 2.0890140533447266,
+    "train_pos_sim": 0.557805597782135,
+    "val_knn_top1_bottleneck": 0.20190000534057617,
+    "val_knn_top1_conv": 0.14640000462532043,
+    "val_knn_top1": 0.14640000462532043,
+    "val_knn_top5": 0.30320000648498535,
+    "epochs_trained": 100,
+    "best_knn_epoch": 100,
+    "best_knn_top1": 0.1464
+  },
+  "train_seconds": 3116.3,
+  "device": "Tesla T4",
+  "precision": "16-mixed",
+  "resumed": false,
+  "knn_curve": [
+    {
+      "epoch": 5,
+      "top1_h": 0.1099,
+      "top1_bottleneck": 0.107,
+      "top1_conv": 0.1099
+    },
+    {
+      "epoch": 10,
+      "top1_h": 0.115,
+      "top1_bottleneck": 0.1313,
+      "top1_conv": 0.115
+    },
+    {
+      "epoch": 15,
+      "top1_h": 0.1205,
+      "top1_bottleneck": 0.1488,
+      "top1_conv": 0.1205
+    },
+    {
+      "epoch": 20,
+      "top1_h": 0.1248,
+      "top1_bottleneck": 0.158,
+      "top1_conv": 0.1248
+    },
+    {
+      "epoch": 25,
+      "top1_h": 0.128,
+      "top1_bottleneck": 0.1685,
+      "top1_conv": 0.128
+    },
+    {
+      "epoch": 30,
+      "top1_h": 0.1328,
+      "top1_bottleneck": 0.1725,
+      "top1_conv": 0.1328
+    },
+    {
+      "epoch": 35,
+      "top1_h": 0.1357,
+      "top1_bottleneck": 0.18,
+      "top1_conv": 0.1357
+    },
+    {
+      "epoch": 40,
+      "top1_h": 0.1355,
+      "top1_bottleneck": 0.1814,
+      "top1_conv": 0.1355
+    },
+    {
+      "epoch": 45,
+      "top1_h": 0.1404,
+      "top1_bottleneck": 0.1803,
+      "top1_conv": 0.1404
+    },
+    {
+      "epoch": 50,
+      "top1_h": 0.1395,
+      "top1_bottleneck": 0.1852,
+      "top1_conv": 0.1395
+    },
+    {
+      "epoch": 55,
+      "top1_h": 0.1425,
+      "top1_bottleneck": 0.1856,
+      "top1_conv": 0.1425
+    },
+    {
+      "epoch": 60,
+      "top1_h": 0.1389,
+      "top1_bottleneck": 0.1878,
+      "top1_conv": 0.1389
+    },
+    {
+      "epoch": 65,
+      "top1_h": 0.1412,
+      "top1_bottleneck": 0.1891,
+      "top1_conv": 0.1412
+    },
+    {
+      "epoch": 70,
+      "top1_h": 0.1428,
+      "top1_bottleneck": 0.1934,
+      "top1_conv": 0.1428
+    },
+    {
+      "epoch": 75,
+      "top1_h": 0.1433,
+      "top1_bottleneck": 0.1945,
+      "top1_conv": 0.1433
+    },
+    {
+      "epoch": 80,
+      "top1_h": 0.1421,
+      "top1_bottleneck": 0.1994,
+      "top1_conv": 0.1421
+    },
+    {
+      "epoch": 85,
+      "top1_h": 0.1435,
+      "top1_bottleneck": 0.1945,
+      "top1_conv": 0.1435
+    },
+    {
+      "epoch": 90,
+      "top1_h": 0.1452,
+      "top1_bottleneck": 0.2014,
+      "top1_conv": 0.1452
+    },
+    {
+      "epoch": 95,
+      "top1_h": 0.1462,
+      "top1_bottleneck": 0.1989,
+      "top1_conv": 0.1462
+    },
+    {
+      "epoch": 100,
+      "top1_h": 0.1464,
+      "top1_bottleneck": 0.2019,
+      "top1_conv": 0.1464
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+run_name: aug_crop+grayscale+cutout_s44
+train_fraction: 0.25
+feature_layer: conv
+max_epochs: 20
+knn_every_n_epochs: 5
+loss: nt_xent
+temperature: 0.07
+seed: 44
+augmentations:
+- crop
+- grayscale
+- cutout
+save_encoder: false

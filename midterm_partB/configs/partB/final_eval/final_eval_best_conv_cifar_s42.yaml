@@ -1,0 +1,11 @@
+run_name: final_eval_best_conv_cifar_s42
+mode: evaluate
+seed: 42
+dataset: cifar100
+feature_layer: conv
+probe_seeds:
+- 42
+- 43
+- 44
+eval_split: val
+encoder_path: outputs/encoders/final_best_s42.pt

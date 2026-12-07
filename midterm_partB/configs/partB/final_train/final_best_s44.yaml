@@ -1,0 +1,13 @@
+run_name: final_best_s44
+train_fraction: 1.0
+feature_layer: conv
+max_epochs: 30
+knn_every_n_epochs: 5
+loss: nt_logistic
+temperature: 0.2
+semi_hard: true
+seed: 44
+save_encoder: true
+augmentations:
+- crop
+- grayscale

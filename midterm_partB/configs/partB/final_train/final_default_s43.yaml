@@ -1,0 +1,16 @@
+run_name: final_default_s43
+train_fraction: 1.0
+feature_layer: conv
+max_epochs: 30
+knn_every_n_epochs: 5
+loss: nt_logistic
+temperature: 0.2
+semi_hard: true
+seed: 43
+save_encoder: true
+augmentations:
+- crop
+- flip
+- color_jitter
+- grayscale
+- blur

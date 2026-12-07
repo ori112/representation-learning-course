@@ -1,0 +1,11 @@
+run_name: loss_eval_nt_logistic_bottleneck_s44
+mode: evaluate
+seed: 44
+dataset: tiny_imagenet
+feature_layer: bottleneck
+probe_seeds:
+- 42
+- 43
+- 44
+eval_split: val
+encoder_path: outputs/encoders/loss_seedcheck_nt_logistic_t0.2_semi_s44.pt

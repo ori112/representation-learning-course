@@ -1,0 +1,7 @@
+loss,tau_or_margin,semi_hard,seeds,val_knn_mean,val_knn_std
+nt_logistic,0.2,True,3,8.66,0.23
+nt_logistic,0.5,True,3,8.34,0.38
+nt_xent,0.05,False,3,7.51,0.78
+nt_xent,0.07,False,3,7.81,0.48
+triplet,0.1,True,3,7.58,0.29
+triplet,0.2,False,3,7.61,0.36

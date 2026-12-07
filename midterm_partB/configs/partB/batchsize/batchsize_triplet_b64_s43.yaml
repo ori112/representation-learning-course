@@ -1,0 +1,11 @@
+run_name: batchsize_triplet_b64_s43
+train_fraction: 0.25
+feature_layer: conv
+max_epochs: 20
+knn_every_n_epochs: 5
+loss: triplet
+margin: 0.2
+semi_hard: false
+seed: 43
+batch_size: 64
+save_encoder: false

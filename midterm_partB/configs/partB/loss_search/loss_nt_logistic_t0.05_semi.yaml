@@ -1,0 +1,9 @@
+run_name: loss_nt_logistic_t0.05_semi
+train_fraction: 0.25
+feature_layer: conv
+max_epochs: 20
+knn_every_n_epochs: 5
+loss: nt_logistic
+temperature: 0.05
+semi_hard: true
+seed: 42

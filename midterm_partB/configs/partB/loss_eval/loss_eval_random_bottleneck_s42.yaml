@@ -1,0 +1,10 @@
+run_name: loss_eval_random_bottleneck_s42
+mode: evaluate
+seed: 42
+dataset: tiny_imagenet
+feature_layer: bottleneck
+probe_seeds:
+- 42
+- 43
+- 44
+eval_split: val

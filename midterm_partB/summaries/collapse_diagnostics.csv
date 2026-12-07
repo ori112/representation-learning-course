@@ -1,0 +1,10 @@
+loss,setting,seed,alignment,uniformity,dim_std_mean,dim_std_min,dim_std_reference,effective_rank_z,effective_rank_h
+nt_xent,loss_nt_xent_t0.07,42,0.741,-2.6917,0.075,0.0529,0.0884,66.3392,32.544
+nt_xent,loss_nt_xent_t0.07,43,0.7114,-2.5293,0.0724,0.0491,0.0884,66.7782,32.7613
+nt_xent,loss_nt_xent_t0.07,44,0.7138,-2.5439,0.0726,0.047,0.0884,64.7492,32.5731
+nt_logistic,loss_nt_logistic_t0.2_semi,42,1.5001,-3.8491,0.0878,0.0797,0.0884,120.4207,44.5449
+nt_logistic,loss_nt_logistic_t0.2_semi,43,1.5326,-3.8631,0.088,0.0793,0.0884,119.1178,41.6708
+nt_logistic,loss_nt_logistic_t0.2_semi,44,1.5195,-3.8484,0.0879,0.077,0.0884,118.4142,39.7619
+triplet,loss_triplet_m0.2_all,42,0.7267,-2.68,0.0766,0.0459,0.0884,45.1713,27.7435
+triplet,loss_triplet_m0.2_all,43,0.7252,-2.6212,0.0758,0.0475,0.0884,43.6907,26.8591
+triplet,loss_triplet_m0.2_all,44,0.7052,-2.5838,0.0754,0.044,0.0884,44.7748,28.1482

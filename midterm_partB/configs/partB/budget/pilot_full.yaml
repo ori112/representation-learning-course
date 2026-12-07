@@ -1,0 +1,6 @@
+run_name: pilot_full
+train_fraction: 1.0
+feature_layer: conv
+max_epochs: 100
+knn_every_n_epochs: 5
+save_encoder: false

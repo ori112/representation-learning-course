@@ -7,13 +7,14 @@ augmentation recipes. Part A lives in `../midterm/` and is not changed.
 The layout follows `lec4/`: a flat folder run with `python train.py`, LightningModules in `model.py`, a
 LightningDataModule in `datamodule.py`. One difference: every run reads a YAML config (`--config`), as the assignment requires.
 
-## Three ways to check this work
+## Four ways to check this work
 
 | | what you do | needs | time |
 |---|---|---|---|
 | 1. Unit tests and wiring | run the test files and one tiny config | a laptop, no GPU | a few minutes |
-| 2. Whole plan in miniature | `PLAN_SMOKE=1 python run_plan.py`, every stage shrunk | a laptop, no GPU | under an hour |
-| 3. Full run | open the Colab notebook and run its cells | a Google account, free T4 GPU | many hours, restartable |
+| 2. Rebuild every table and figure | `summarize`, `make_figures` on the committed raw results | a laptop, no GPU | about 1 minute |
+| 3. Whole plan in miniature | `PLAN_SMOKE=1 python run_plan.py`, every stage shrunk to a few seconds | a laptop, no GPU | a few minutes per stage |
+| 4. Full run | open the Colab notebook and run its cells | a Google account, free T4 GPU | many hours, restartable |
 
 ### Setup
 
@@ -37,14 +38,27 @@ Tiny-ImageNet downloads itself on first use (Hugging Face
 `zh-plus/tiny-imagenet`, about 160 MB) into `dataset/` (not committed). CIFAR-100 does the same when an evaluation asks for it.
 Each run prints `Final metrics`, writes `results/<run_name>.json` and logs to `outputs/tb_logs/<run_name>/`.
 
-### 2. The whole plan in miniature
+### 2. Rebuild the tables and figures from the committed results
+
+The raw result of every run is committed in `final_results/` (one small JSON per run, 168 files) together with the
+choices the plan made (`final_results/selection/`).
+
+```bash
+uv run python -m scripts.summarize --results final_results --selection final_results/selection   # JSON -> summaries/*.csv
+uv run python -m scripts.make_figures                                                            # CSV -> figures/b_*.png
+```
+
+`scripts.invariance` needs the final encoders (`outputs/encoders/final_*.pt`, copied from the Colab Drive folder) and
+writes `summaries/invariance.csv`. `scripts.visualize_augmentations` draws `figures/b2_augmentation_chains.png`.
+
+### 3. The whole plan in miniature
 
 ```bash
 PLAN_SMOKE=1 uv run python run_plan.py
 PLAN_SMOKE=1 uv run python run_plan.py --only test
 ```
 
-### 3. Full run on Colab
+### 4. Full run on Colab
 
 <https://colab.research.google.com/github/ori112/representation-learning-course/blob/midterm/midterm_partB/notebooks/colab_launcher.ipynb>
 
@@ -78,6 +92,16 @@ Two choices to know about. The epoch budget uses a plateau rule, so a very slow 
 10 epochs counts as converged, and the report says when a run is still rising at its budget. Semi-hard negatives are
 those with s_ip - w < s_ik < s_ip, where w is the margin for the triplet loss and a fixed 0.2 for NT-Logistic.
 
+## Results in one paragraph
+
+All numbers are means over 3 seeds, validation unless stated. NT-Logistic with semi-hard negatives (tau 0.2) wins the loss
+search on k-NN (8.66 against 7.81 for NT-Xent and 7.61 for the triplet loss, proxy setting), but is last on the linear probe.
+The triplet loss is the most sensitive to batch size. Crop does almost all the work among the augmentations, and the best
+recipe is crop + grayscale. On the test split with the full setting it beats the SimCLR default recipe on Tiny-ImageNet
+(k-NN 14.8 against 13.3) and loses to it on the CIFAR-100 transfer set (28.6 against 30.9). The report
+(`report/reportB.pdf`) has the tables, the discussion and the limits, notably that every model is trained for a short
+plateau-rule budget (20 epochs on the 25% proxy, 30 on all data).
+
 ## Files
 
 | file | role |
@@ -89,5 +113,8 @@ those with s_ip - w < s_ik < s_ip, where w is the margin for the triplet loss an
 | `collapse_metrics.py` | alignment, uniformity, per-dimension std, effective rank |
 | `augmentations.py` | lec4 transforms and the GPU (kornia) augmentation pool |
 | `datamodule.py`, `evaluation.py`, `callbacks.py` | data, frozen k-NN and probe, k-NN monitor |
+| `scripts/summarize.py`, `make_figures.py`, `invariance.py` | result tables, figures, feature invariance to each augmentation |
 | `scripts/visualize_augmentations.py` | augmentation chain figure (`figures/`) |
+| `final_results/`, `summaries/`, `figures/` | raw results of every run, the CSV tables built from them, and the figures |
+| `report/reportB.pdf` | the Part B report |
 | `tests/` | unit tests for every module above |

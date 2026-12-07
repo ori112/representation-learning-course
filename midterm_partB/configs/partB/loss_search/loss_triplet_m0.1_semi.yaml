@@ -1,0 +1,9 @@
+run_name: loss_triplet_m0.1_semi
+train_fraction: 0.25
+feature_layer: conv
+max_epochs: 20
+knn_every_n_epochs: 5
+loss: triplet
+margin: 0.1
+semi_hard: true
+seed: 42

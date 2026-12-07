@@ -1,0 +1,11 @@
+run_name: loss_eval_triplet_conv_cifar_s44
+mode: evaluate
+seed: 44
+dataset: cifar100
+feature_layer: conv
+probe_seeds:
+- 42
+- 43
+- 44
+eval_split: val
+encoder_path: outputs/encoders/loss_seedcheck_triplet_m0.2_all_s44.pt

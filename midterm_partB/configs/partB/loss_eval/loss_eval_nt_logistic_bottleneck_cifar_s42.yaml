@@ -1,0 +1,11 @@
+run_name: loss_eval_nt_logistic_bottleneck_cifar_s42
+mode: evaluate
+seed: 42
+dataset: cifar100
+feature_layer: bottleneck
+probe_seeds:
+- 42
+- 43
+- 44
+eval_split: val
+encoder_path: outputs/encoders/loss_nt_logistic_t0.2_semi.pt

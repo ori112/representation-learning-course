@@ -1,0 +1,6 @@
+first,crop,color_jitter,grayscale,blur,cutout
+crop,9.46,8.83,9.95,8.72,9.74
+color_jitter,8.83,5.97,4.8,5.41,6.02
+grayscale,9.95,4.8,5.16,3.43,4.55
+blur,8.72,5.41,3.43,5.03,6.73
+cutout,9.74,6.02,4.55,6.73,8.18
