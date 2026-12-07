@@ -92,6 +92,13 @@ Two choices to know about. The epoch budget uses a plateau rule, so a very slow 
 10 epochs counts as converged, and the report says when a run is still rising at its budget. Semi-hard negatives are
 those with s_ip - w < s_ik < s_ip, where w is the margin for the triplet loss and a fixed 0.2 for NT-Logistic.
 
+## TensorBoard logs
+
+Every training run logs to `outputs/tb_logs/<run_name>/` (loss, positive similarity, validation k-NN, alignment, uniformity,
+per-dimension std and effective rank every epoch). The logs of the final Part B run, one folder per run (78 training runs), are shared here:
+<https://drive.google.com/drive/folders/1NZmaB0zigfzhwifFRbbv3ikQSNRR6nLV>. Download the folder and point
+`tensorboard --logdir` at it.
+
 ## Results in one paragraph
 
 All numbers are means over 3 seeds, validation unless stated. NT-Logistic with semi-hard negatives (tau 0.2) wins the loss
